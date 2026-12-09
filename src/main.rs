@@ -1,5 +1,18 @@
 use std::{fs::OpenOptions, io::Write};
 
+struct Rect {
+    x: usize,
+    y: usize,
+    w: usize,
+    h: usize,
+}
+
+impl Rect {
+    fn new(x: usize, y: usize, w: usize, h: usize) -> Self {
+        Self { x, y, w, h }
+    }
+}
+
 struct Pixel {
     r: u8,
     g: u8,
@@ -25,13 +38,10 @@ fn main() {
         }
     }
 
-    let rect_width = 100;
-    let rect_height = 100;
-    let rect_x = 0;
-    let rect_y = 0;
+    let rect = Rect::new(0,0,100,100);
 
-    for y in rect_y..(rect_y + rect_height) {
-        for x in rect_x..(rect_x + rect_width) {
+    for y in rect.y..(rect.y + rect.h) {
+        for x in rect.x..(rect.x + rect.w) {
             buffer[y][x].r = 255;
             buffer[y][x].g = 255;
             buffer[y][x].b = 255;
